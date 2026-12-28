@@ -1,0 +1,31 @@
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
+# Generated datasets
+data/source/*.csv
+data/bronze/*.parquet
+data/silver/*.csv
+data/silver/*.parquet
+data/quarantine/*.csv
+# Keep example configuration, but exclude real secrets
+!.env.example
+
+# Power BI and large model files
+*.pbix
+*.pkl
+
+# Incremental generated data
+data/incremental_source/
