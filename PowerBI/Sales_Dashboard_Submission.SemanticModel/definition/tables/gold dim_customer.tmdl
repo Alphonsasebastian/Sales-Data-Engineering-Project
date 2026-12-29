@@ -1,0 +1,142 @@
+table 'gold dim_customer'
+	lineageTag: a1c03636-1b38-4ab7-b4da-bbc1271580fd
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aa1a36b8-d8c8-40d5-9eaf-c878763f52a6
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 25a24b77-b203-4a6d-899f-a1cd6387db8a
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 4712b3f8-f913-4eba-a0e3-80e86a80eb3c
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 4f72fd10-aca5-4d47-87cf-c658f2910f0d
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 5e8d699a-ed9e-4796-85fe-f8a721d09b38
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: c63fd5f0-f029-45b0-9eed-3cf797fd2de8
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 74765610-00aa-45cf-9115-a5654587e930
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 971fb4c1-77e8-4408-85d3-fab947a41fdc
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 736d7c44-e795-4ba9-9ef1-2683511cf8da
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3e2c1ec-0ffc-49a3-9e3c-0a3a1648bbfb
+		summarizeBy: none
+		sourceColumn: registration_date
+
+		variation Variation
+			isDefault
+			relationship: 051717bc-a120-4e66-810d-dbfebe9b7812
+			defaultHierarchy: LocalDateTable_403529e4-601c-4e18-9e48-0ded0561cd11.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b641d9d5-6ad2-4397-ab5f-0f380d0c9971
+		summarizeBy: none
+		sourceColumn: effective_start_date
+
+		variation Variation
+			isDefault
+			relationship: 003a84dd-3d06-4868-ae54-a187c066a622
+			defaultHierarchy: LocalDateTable_f6b36560-d3d0-4f5c-bad6-4dc635db22da.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column effective_end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4f64cbd-06bd-4acb-bb78-991c7d1fde3c
+		summarizeBy: none
+		sourceColumn: effective_end_date
+
+		variation Variation
+			isDefault
+			relationship: dc50b721-da36-4002-93da-4d3781cefb11
+			defaultHierarchy: LocalDateTable_c38e9448-3b82-4198-946e-008946baa9bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4760b7f3-2070-4ffc-8060-b5fd1ab7b2e9
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_customer' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "data_engineering_db"),
+				    gold_dim_customer = Source{[Schema="gold",Item="dim_customer"]}[Data]
+				in
+				    gold_dim_customer
+

@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 830.66665649414063,
+        "y": 70.666669209798187
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1660.8314273496021,
+            "y": 657.45126640903027
+          },
+          "nodeIndex": "gold dim_customer",
+          "nodeLineageTag": "a1c03636-1b38-4ab7-b4da-bbc1271580fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1819.3580857652128,
+            "y": -50
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "be709eee-15f8-405c-93e3-ca489794f1f2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2043.5927348637088,
+            "y": 303.61877288540177
+          },
+          "nodeIndex": "gold dim_product",
+          "nodeLineageTag": "1ad2a2f6-cc2c-49b4-969c-6bd113c11753",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470,
+            "y": 356.69983577411472
+          },
+          "nodeIndex": "gold dim_store",
+          "nodeLineageTag": "4d95cacb-6b94-4475-b329-75ed75b05424",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1756.7570596128053,
+            "y": 303.7250275678166
+          },
+          "nodeIndex": "gold fact_sales",
+          "nodeLineageTag": "16e57886-ab87-4fbf-9f7b-a0f9c1e43dee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

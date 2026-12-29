@@ -1,0 +1,81 @@
+table 'gold dim_product'
+	lineageTag: 1ad2a2f6-cc2c-49b4-969c-6bd113c11753
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cb69444-8e14-4274-905e-8c291eae68d7
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: f6ddc3ca-9f7b-41ea-9392-63756c137225
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 3181485f-b543-4f61-8871-f018ffeb3aa0
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 3c728bab-37f0-4ad4-925a-21fd3a0e4bc9
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: 0472ab49-b6a8-442f-9377-eceb1dd87112
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: a453c99a-2126-41ce-8973-fee5f15cf797
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 32552168-398f-4257-9d10-a7e2db2a8498
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit_cost
+		dataType: double
+		lineageTag: 606518df-3a67-46d7-a6ee-43f92188ab38
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold dim_product' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "data_engineering_db"),
+				    gold_dim_product = Source{[Schema="gold",Item="dim_product"]}[Data]
+				in
+				    gold_dim_product
+

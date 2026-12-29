@@ -1,0 +1,193 @@
+table 'gold fact_sales'
+	lineageTag: 16e57886-ab87-4fbf-9f7b-a0f9c1e43dee
+
+	measure 'Measure 2'
+		lineageTag: f74f3f5e-e129-420b-9d5f-edb1e14d5854
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Gold Total Revenue' =
+			
+			SUM('gold fact_sales'[net_revenue])
+		lineageTag: 3c8bdc99-a815-43b0-bb3a-58defe3eb8b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure OrdersCount = DISTINCTCOUNT('gold fact_sales'[order_id])
+		formatString: 0
+		lineageTag: e3985f60-5c81-441b-acfb-9ecb75f00897
+
+	measure AOV = DIVIDE(SUM('gold fact_sales'[net_revenue]), DISTINCTCOUNT('gold fact_sales'[order_id]), 0)
+		lineageTag: af40f514-1154-483f-9df1-852cc7d768e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure ProfitMargin = DIVIDE(SUM('gold fact_sales'[profit]), SUM('gold fact_sales'[net_revenue]), 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 926423a6-ad5f-4c26-b508-513332558984
+
+	column sales_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ad713f07-0e86-41b3-93dd-647d60343cca
+		summarizeBy: sum
+		sourceColumn: sales_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_id
+		dataType: string
+		lineageTag: d2241ef4-8358-4abc-9e30-4f5b93a3bbe1
+		summarizeBy: none
+		sourceColumn: line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 3b16e712-a860-49f6-92f6-0c251b62ea5e
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 74b56328-5ed0-4c85-8cd0-5034296ab28f
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9355bce2-aef1-4598-8496-67f106281021
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2df87458-ebe0-45f9-afbb-9bf4b538add3
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 17194df7-7f12-48ff-a90a-2c32467fc92b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: fd042207-666e-49ec-865f-adba7d409d4a
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 90bf86ee-15bd-4add-a81a-86a4beaf6f37
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b547961-d685-48cc-b055-4204cfbe0c21
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: 6778c096-38c7-47ff-a95c-81d68e8b192e
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_pct
+		dataType: double
+		lineageTag: eff4f54b-1a5a-43ba-b769-819186ac61cd
+		summarizeBy: sum
+		sourceColumn: discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_amount
+		dataType: double
+		lineageTag: bd224ee5-bcf5-4bb3-80b1-3b944d6a04b8
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 5d2c4ed2-cd00-4e61-a0cb-8895880843c6
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_revenue
+		dataType: double
+		lineageTag: 2cd5f833-65d5-40f0-9a2f-c795601a4b49
+		summarizeBy: sum
+		sourceColumn: net_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_cost
+		dataType: double
+		lineageTag: 3f9805df-e333-4443-a25f-bdc056c12cdd
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column profit
+		dataType: double
+		lineageTag: 9f274759-da5e-445e-8989-870827848686
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold fact_sales' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "data_engineering_db"),
+				    gold_fact_sales = Source{[Schema="gold",Item="fact_sales"]}[Data]
+				in
+				    gold_fact_sales
+

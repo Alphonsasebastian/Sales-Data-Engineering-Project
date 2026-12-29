@@ -1,0 +1,44 @@
+relationship 051717bc-a120-4e66-810d-dbfebe9b7812
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_customer'.registration_date
+	toColumn: LocalDateTable_403529e4-601c-4e18-9e48-0ded0561cd11.Date
+
+relationship 003a84dd-3d06-4868-ae54-a187c066a622
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_customer'.effective_start_date
+	toColumn: LocalDateTable_f6b36560-d3d0-4f5c-bad6-4dc635db22da.Date
+
+relationship dc50b721-da36-4002-93da-4d3781cefb11
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_customer'.effective_end_date
+	toColumn: LocalDateTable_c38e9448-3b82-4198-946e-008946baa9bf.Date
+
+relationship 1ed3b65b-8ae8-4931-af74-38762ccf817c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold dim_store'.opened_date
+	toColumn: LocalDateTable_6f74b2e8-9ae8-48b5-b2c3-3f3680ae8a16.Date
+
+relationship 93bf33c8-7cf6-4521-9a0d-fbee0f577aa2
+	fromColumn: 'gold fact_sales'.customer_key
+	toColumn: 'gold dim_customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 26eb3797-1cab-4ef9-abfc-f7fc06a3e8c8
+	fromColumn: 'gold fact_sales'.store_key
+	toColumn: 'gold dim_store'.store_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship ece1b8c5-67e1-4138-84a1-974954a6707b
+	fromColumn: 'gold fact_sales'.product_key
+	toColumn: 'gold dim_product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship b3c9d464-90ff-43b3-81ed-40482f056561
+	fromColumn: 'gold fact_sales'.date_key
+	toColumn: 'gold dim_date'.date_key
+
+	annotation PBI_IsFromSource = FS
+

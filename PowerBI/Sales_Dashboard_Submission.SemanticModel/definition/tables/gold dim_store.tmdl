@@ -1,0 +1,77 @@
+table 'gold dim_store'
+	lineageTag: 4d95cacb-6b94-4475-b329-75ed75b05424
+
+	column store_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 67b710fa-1d27-4899-96a5-dc6188f6e78a
+		summarizeBy: none
+		sourceColumn: store_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_id
+		dataType: string
+		lineageTag: 4f373ed3-4733-416d-9a9e-4d7c40952dea
+		summarizeBy: none
+		sourceColumn: store_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_name
+		dataType: string
+		lineageTag: 53e991ca-db31-49c6-9ea2-91bea44dad99
+		summarizeBy: none
+		sourceColumn: store_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 1b6760ba-5910-4e0f-a2ba-753fa617a308
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: b0680d2f-4b84-4dbb-8dc1-c33ede240fa1
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_type
+		dataType: string
+		lineageTag: 41e4ae08-f3a2-40ea-9ab2-23a6c359280f
+		summarizeBy: none
+		sourceColumn: store_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column opened_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 291eaaaa-cc78-47b7-b432-0cd55089c0f9
+		summarizeBy: none
+		sourceColumn: opened_date
+
+		variation Variation
+			isDefault
+			relationship: 1ed3b65b-8ae8-4931-af74-38762ccf817c
+			defaultHierarchy: LocalDateTable_6f74b2e8-9ae8-48b5-b2c3-3f3680ae8a16.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'gold dim_store' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "data_engineering_db"),
+				    gold_dim_store = Source{[Schema="gold",Item="dim_store"]}[Data]
+				in
+				    gold_dim_store
+

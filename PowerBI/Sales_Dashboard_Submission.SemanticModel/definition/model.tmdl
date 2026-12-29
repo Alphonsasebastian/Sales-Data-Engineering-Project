@@ -1,0 +1,28 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold dim_customer","gold dim_store","gold dim_product","gold dim_date","gold fact_sales"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_ff251a2d-517f-41d9-99f8-bd21784024cc
+ref table 'gold dim_customer'
+ref table LocalDateTable_403529e4-601c-4e18-9e48-0ded0561cd11
+ref table LocalDateTable_f6b36560-d3d0-4f5c-bad6-4dc635db22da
+ref table LocalDateTable_c38e9448-3b82-4198-946e-008946baa9bf
+ref table 'gold dim_store'
+ref table LocalDateTable_6f74b2e8-9ae8-48b5-b2c3-3f3680ae8a16
+ref table 'gold dim_product'
+ref table 'gold dim_date'
+ref table 'gold fact_sales'
+
+ref cultureInfo en-IN
+
