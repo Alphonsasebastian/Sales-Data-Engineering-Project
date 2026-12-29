@@ -29,3 +29,6 @@ data/quarantine/*.csv
 
 # Incremental generated data
 data/incremental_source/
+# Power BI local files
+**/.pbi/
+
